@@ -1,4 +1,4 @@
-/* muro.css - Diseño tipo red social moderna */
+/* muro.css - Diseño tipo red social moderna y compacta */
 
 body {
   background-color: #f0f2f5;
@@ -37,7 +37,7 @@ body {
   background-color: #f0f2f5;
 }
 
-/* Card de publicación */
+/* Card de publicación - DISEÑO COMPACTO */
 .post-card {
   background: white;
   transition: box-shadow 0.2s;
@@ -48,8 +48,8 @@ body {
 }
 
 .post-avatar {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -104,84 +104,95 @@ body {
   margin-right: 6px;
 }
 
-/* Contenido de publicación */
+/* Contenido de publicación - REDISEÑADO COMPACTO */
 .post-content {
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.5;
   color: #050505;
 }
 
 .post-title {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 700;
   color: #050505;
-  border-bottom: 2px solid #3b82f6;
-  padding-bottom: 10px;
+  margin-bottom: 10px;
 }
 
-.post-details {
+/* NUEVO: Diseño compacto de detalles en líneas */
+.post-details-compact {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.detail-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  gap: 8px;
+  margin: 12px 0;
   padding: 12px;
   background: #f8fafc;
   border-radius: 8px;
   border-left: 3px solid #3b82f6;
 }
 
-.detail-item i {
-  font-size: 20px;
-  margin-top: 2px;
-  min-width: 20px;
+.detail-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
 }
 
-.detail-item strong {
-  display: block;
-  font-size: 13px;
+.detail-line i {
+  width: 18px;
+  font-size: 14px;
+  color: #3b82f6;
+}
+
+.detail-line strong {
+  min-width: 80px;
   color: #64748b;
-  margin-bottom: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-weight: 600;
+  font-size: 13px;
 }
 
-.detail-item span,
-.detail-item p {
-  font-size: 15px;
+.detail-line span {
   color: #1e293b;
-  font-weight: 500;
+  flex: 1;
 }
 
 .detail-description {
-  border-left-color: #10b981;
-  background: #f0fdf4;
-}
-
-.detail-description p {
-  line-height: 1.6;
   margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.post-image {
+/* NUEVO: Imagen debajo del contenido, más grande y centrada */
+.post-image-compact {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
   border-radius: 12px;
   overflow: hidden;
-  max-height: 400px;
-  margin-top: 16px;
   background: #f0f2f5;
+  margin: 16px auto 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: block;
 }
 
-.post-image img {
+.post-image-compact img {
   width: 100%;
   height: auto;
-  max-height: 400px;
+  max-height: 350px;
   object-fit: contain;
   display: block;
+  background: white;
+}
+
+.post-content-with-image {
+  display: flex;
+  flex-direction: column;
+}
+
+.post-text-content {
+  width: 100%;
 }
 
 /* Stats de publicación */
@@ -190,6 +201,7 @@ body {
   gap: 20px;
   padding-top: 12px;
   border-top: 1px solid #e0e0e0;
+  margin-top: 12px;
 }
 
 .post-stats span {
@@ -206,6 +218,34 @@ body {
 
 .post-stats i {
   font-size: 16px;
+}
+
+/* Dropdown menu personalizado */
+.dropdown-menu {
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 8px 0;
+}
+
+.dropdown-item {
+  padding: 10px 20px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: #f0f2f5;
+}
+
+.dropdown-item.text-danger:hover {
+  background-color: #fee2e2;
+  color: #dc2626 !important;
+}
+
+.dropdown-item i {
+  width: 20px;
+  margin-right: 8px;
 }
 
 /* Sugerencias */
@@ -244,6 +284,7 @@ body {
 
 .modal-header {
   padding: 20px 24px;
+  border-bottom: 1px solid #e0e0e0;
 }
 
 .modal-title {
@@ -260,6 +301,7 @@ body {
   color: #050505;
   margin-bottom: 8px;
   font-size: 14px;
+  font-weight: 600;
 }
 
 .form-control, .form-select {
@@ -319,16 +361,12 @@ textarea.form-control {
   .btn-action {
     text-align: left;
   }
-  
-  .detail-item {
-    padding: 10px;
-  }
 }
 
 @media (max-width: 576px) {
   .post-avatar {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
   }
   
   .post-stats {
@@ -337,16 +375,23 @@ textarea.form-control {
   }
   
   .post-title {
-    font-size: 18px;
+    font-size: 16px;
   }
   
-  .detail-item {
-    flex-direction: column;
-    gap: 8px;
+  .post-image-compact {
+    max-width: 100%;
   }
   
-  .detail-item i {
-    font-size: 18px;
+  .post-image-compact img {
+    max-height: 250px;
+  }
+  
+  .detail-line {
+    flex-wrap: wrap;
+  }
+  
+  .detail-line strong {
+    min-width: 70px;
   }
 }
 
@@ -382,4 +427,16 @@ textarea.form-control {
 .alert-danger {
   background-color: #fee2e2;
   color: #991b1b;
+}
+
+/* Badge de fecha */
+.date-badge {
+  display: inline-block;
+  background: #eff6ff;
+  color: #1e40af;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 8px;
 }

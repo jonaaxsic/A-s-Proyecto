@@ -81,4 +81,25 @@ class Publicacion
     $stmt->execute([':id' => $id]);
     return $stmt->fetch(PDO::FETCH_ASSOC);
   }
+
+  public function eliminar($id, $usuario_id)
+  {
+    // Verificar que la publicación pertenezca al usuario
+    $sql = "DELETE FROM publicaciones WHERE id = :id AND usuario_id = :usuario_id";
+    $stmt = $this->db->prepare($sql);
+    return $stmt->execute([
+      ':id' => $id,
+      ':usuario_id' => $usuario_id
+    ]);
+  }
+
+  public function actualizarImagen($id, $imagen_path)
+  {
+    $sql = "UPDATE publicaciones SET imagen = :imagen WHERE id = :id";
+    $stmt = $this->db->prepare($sql);
+    return $stmt->execute([
+      ':imagen' => $imagen_path,
+      ':id' => $id
+    ]);
+  }
 }

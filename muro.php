@@ -17,8 +17,45 @@ if (!$logueado) {
 $error = '';
 $success = '';
 
+// Procesar eliminación de publicación
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'eliminar') {
+  $token = $_POST['csrf_token'] ?? '';
+  if (!verify_csrf_token($token)) {
+    $error = 'Token inválido';
+  } else {
+    $pub_id = (int)($_POST['publicacion_id'] ?? 0);
+    if ($pub_id > 0) {
+      // Verificar que la publicación pertenezca al usuario actual
+      $pub = $pubModel->obtenerPorId($pub_id);
+      if ($pub && (int)$pub['usuario_id'] === $user_id) {
+        // Eliminar la publicación
+        try {
+          $sql = "DELETE FROM publicaciones WHERE id = :id";
+          $stmt = $db->prepare($sql);
+          if ($stmt->execute([':id' => $pub_id])) {
+            // Eliminar imagen si existe
+            if (!empty($pub['imagen']) && file_exists(__DIR__ . '/' . $pub['imagen'])) {
+              unlink(__DIR__ . '/' . $pub['imagen']);
+            }
+            $success = 'Publicación eliminada exitosamente';
+            header('Location: muro.php?deleted=1');
+            exit();
+          } else {
+            $error = 'Error al eliminar la publicación';
+          }
+        } catch (PDOException $e) {
+          $error = 'Error de base de datos';
+          error_log('Error al eliminar publicación: ' . $e->getMessage());
+        }
+      } else {
+        $error = 'No tienes permiso para eliminar esta publicación';
+      }
+    }
+  }
+}
+
 // Procesar nueva publicación de taller/curso
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $logueado) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $logueado && !isset($_POST['action'])) {
   $token = $_POST['csrf_token'] ?? '';
   if (!verify_csrf_token($token)) {
     $error = 'Token inválido';
@@ -30,7 +67,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $logueado) {
     $detalles = trim(filter_input(INPUT_POST, 'detalles', FILTER_SANITIZE_STRING));
     $fecha_evento = trim($_POST['fecha_evento'] ?? '');
 
-    // Construir el contenido completo como array (sin emojis para evitar problemas de codificación)
     $contenido_data = [
       'titulo' => $titulo,
       'lugar' => $lugar,
@@ -84,6 +120,10 @@ if (isset($_GET['success'])) {
   $success = '¡Taller/Curso publicado exitosamente!';
 }
 
+if (isset($_GET['deleted'])) {
+  $success = 'Publicación eliminada exitosamente';
+}
+
 $publicaciones = [];
 try {
   $publicaciones = $pubModel->listarRecientes(30);
@@ -104,7 +144,7 @@ try {
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="Css/variables.css">
   <link rel="stylesheet" href="Css/Custom.css?v=3">
-  <link rel="stylesheet" href="Css/muro.css?v=5">
+  <link rel="stylesheet" href="Css/muro.css?v=6">
 </head>
 
 <body>
@@ -187,7 +227,7 @@ try {
           </div>
         </div>
 
-        <!-- Lista de publicaciones -->
+        <!-- Lista de publicaciones con diseño compacto -->
         <?php if (empty($publicaciones)): ?>
           <div class="card post-card">
             <div class="card-body text-center text-muted py-5">
@@ -221,77 +261,87 @@ try {
                     </small>
                   </div>
                   <div class="dropdown">
-                    <button class="btn btn-sm" data-bs-toggle="dropdown">
+                    <button class="btn btn-sm" data-bs-toggle="dropdown" aria-expanded="false">
                       <i class="fas fa-ellipsis-h"></i>
                     </button>
-                    <ul class="dropdown-menu">
-                      <li><a class="dropdown-item" href="#"><i class="fas fa-bookmark me-2"></i>Guardar</a></li>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      <li><a class="dropdown-item" href="#"><i class="fas fa-bookmark"></i>Guardar</a></li>
+                      <?php if ((int)$p['usuario_id'] === $user_id): ?>
+                        <li>
+                          <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                          <form method="POST" style="display: inline;" onsubmit="return confirm('¿Estás seguro de que quieres eliminar esta publicación?');">
+                            <input type="hidden" name="action" value="eliminar">
+                            <input type="hidden" name="publicacion_id" value="<?php echo $p['id']; ?>">
+                            <input type="hidden" name="csrf_token" value="<?php echo generate_csrf_token(); ?>">
+                            <button type="submit" class="dropdown-item text-danger" style="background: none; border: none; width: 100%; text-align: left; cursor: pointer;">
+                              <i class="fas fa-trash-alt"></i>Eliminar publicación
+                            </button>
+                          </form>
+                        </li>
+                      <?php endif; ?>
                     </ul>
                   </div>
                 </div>
 
                 <div class="post-content">
                   <?php
-                  // Parsear el contenido JSON
                   $contenido = json_decode($p['contenido'], true);
                   if ($contenido && is_array($contenido)): ?>
-                    <h5 class="post-title mb-3"><?php echo esc($contenido['titulo'] ?? ''); ?></h5>
 
-                    <div class="post-details">
-                      <div class="detail-item">
-                        <i class="fas fa-map-marker-alt text-danger"></i>
-                        <div>
-                          <strong>Lugar</strong>
-                          <span><?php echo esc($contenido['lugar'] ?? ''); ?></span>
-                        </div>
-                      </div>
+                    <div class="post-content-with-image">
+                      <div class="post-text-content">
+                        <h5 class="post-title">
+                          <?php echo esc($contenido['titulo'] ?? ''); ?>
+                          <?php if (!empty($p['fecha_evento'])): ?>
+                            <span class="date-badge">
+                              <i class="far fa-calendar me-1"></i><?php echo date('d/m/Y', strtotime($p['fecha_evento'])); ?>
+                            </span>
+                          <?php endif; ?>
+                        </h5>
 
-                      <div class="detail-item">
-                        <i class="fas fa-home text-primary"></i>
-                        <div>
-                          <strong>Dirección</strong>
-                          <span><?php echo esc($contenido['direccion'] ?? ''); ?></span>
-                        </div>
-                      </div>
-
-                      <div class="detail-item">
-                        <i class="fas fa-clock text-success"></i>
-                        <div>
-                          <strong>Horario</strong>
-                          <span><?php echo esc($contenido['horario'] ?? ''); ?></span>
-                        </div>
-                      </div>
-
-                      <?php if (!empty($p['fecha_evento'])): ?>
-                        <div class="detail-item">
-                          <i class="fas fa-calendar text-warning"></i>
-                          <div>
-                            <strong>Fecha</strong>
-                            <span><?php echo date('d/m/Y', strtotime($p['fecha_evento'])); ?></span>
+                        <div class="post-details-compact">
+                          <div class="detail-line">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <strong>Lugar:</strong>
+                            <span><?php echo esc($contenido['lugar'] ?? ''); ?></span>
                           </div>
+
+                          <div class="detail-line">
+                            <i class="fas fa-home"></i>
+                            <strong>Dirección:</strong>
+                            <span><?php echo esc($contenido['direccion'] ?? ''); ?></span>
+                          </div>
+
+                          <div class="detail-line">
+                            <i class="fas fa-clock"></i>
+                            <strong>Horario:</strong>
+                            <span><?php echo esc($contenido['horario'] ?? ''); ?></span>
+                          </div>
+
+                          <?php if (!empty($contenido['detalles'])): ?>
+                            <div class="detail-description">
+                              <strong><i class="fas fa-info-circle me-1"></i>Detalles:</strong>
+                              <?php echo nl2br(esc($contenido['detalles'])); ?>
+                            </div>
+                          <?php endif; ?>
+                        </div>
+                      </div>
+
+                      <?php if (!empty($p['imagen'])): ?>
+                        <div class="post-image-compact">
+                          <img src="<?php echo esc($p['imagen']); ?>" alt="Imagen del taller">
                         </div>
                       <?php endif; ?>
-
-                      <div class="detail-item detail-description">
-                        <i class="fas fa-info-circle text-info"></i>
-                        <div>
-                          <strong>Detalles</strong>
-                          <p class="mb-0"><?php echo nl2br(esc($contenido['detalles'] ?? '')); ?></p>
-                        </div>
-                      </div>
                     </div>
+
                   <?php else: ?>
                     <?php echo nl2br(esc($p['contenido'])); ?>
                   <?php endif; ?>
                 </div>
 
-                <?php if (!empty($p['imagen'])): ?>
-                  <div class="post-image mt-3">
-                    <img src="<?php echo esc($p['imagen']); ?>" alt="Imagen del taller">
-                  </div>
-                <?php endif; ?>
-
-                <div class="post-stats mt-3">
+                <div class="post-stats">
                   <span><i class="far fa-thumbs-up me-1"></i> Me gusta</span>
                   <span><i class="far fa-comment me-1"></i> Comentar</span>
                   <span><i class="far fa-share-square me-1"></i> Compartir</span>
@@ -341,7 +391,7 @@ try {
   <div class="modal fade" id="publicarModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
-        <div class="modal-header border-0">
+        <div class="modal-header">
           <h5 class="modal-title">Publicar Taller o Curso</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
@@ -349,42 +399,42 @@ try {
           <input type="hidden" name="csrf_token" value="<?php echo generate_csrf_token(); ?>">
           <div class="modal-body">
             <div class="mb-3">
-              <label class="form-label fw-semibold">Título del Taller/Curso *</label>
+              <label class="form-label">Título del Taller/Curso *</label>
               <input type="text" class="form-control" name="titulo" placeholder="Ej: Taller de Inglés" required>
             </div>
 
             <div class="mb-3">
-              <label class="form-label fw-semibold">Lugar *</label>
+              <label class="form-label">Lugar *</label>
               <input type="text" class="form-control" name="lugar" placeholder="Ej: Colegio de Santiago" required>
             </div>
 
             <div class="mb-3">
-              <label class="form-label fw-semibold">Dirección *</label>
+              <label class="form-label">Dirección *</label>
               <input type="text" class="form-control" name="direccion" placeholder="Ej: Calle 123" required>
             </div>
 
             <div class="row">
               <div class="col-md-6 mb-3">
-                <label class="form-label fw-semibold">Fecha del Evento</label>
+                <label class="form-label">Fecha del Evento</label>
                 <input type="date" class="form-control" name="fecha_evento">
               </div>
               <div class="col-md-6 mb-3">
-                <label class="form-label fw-semibold">Horario *</label>
+                <label class="form-label">Horario *</label>
                 <input type="text" class="form-control" name="horario" placeholder="Ej: 14:00 hrs" required>
               </div>
             </div>
 
             <div class="mb-3">
-              <label class="form-label fw-semibold">Detalles *</label>
+              <label class="form-label">Detalles *</label>
               <textarea class="form-control" name="detalles" rows="3" placeholder="Describe el taller: para quién es, qué se aprenderá, requisitos, etc." required></textarea>
             </div>
 
             <div class="mb-3">
-              <label class="form-label fw-semibold">Imagen (opcional)</label>
+              <label class="form-label">Imagen (opcional)</label>
               <input type="file" class="form-control" name="imagen" accept="image/*">
             </div>
           </div>
-          <div class="modal-footer border-0">
+          <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
             <button type="submit" class="btn btn-primary">
               <i class="fas fa-paper-plane me-2"></i>Publicar

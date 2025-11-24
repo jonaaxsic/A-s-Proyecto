@@ -270,7 +270,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                                 <div class="text-center text-muted py-5">
                                     <i class="fas fa-inbox fa-3x mb-3"></i>
                                     <p>Aún no estás inscrito en ningún taller</p>
-                                    <a href="talleres.php" class="btn btn-primary">Explorar Talleres</a>
+                                    <a href="taller.php" class="btn btn-primary">Explorar Talleres</a>
                                 </div>
                             <?php else: ?>
                                 <div class="row">
