@@ -1,0 +1,17 @@
+/* Variables globales y paleta base */
+:root {
+  --primary: #0d6efd;
+  --primary-dark: #0b5ed7;
+  --accent: #ff6b6b;
+  --bg-light: #f7fafc;
+  --bg-white: #ffffff;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --radius-lg: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 4px 12px rgba(16,24,40,0.06);
+  --shadow-md: 0 8px 30px rgba(16,24,40,0.08);
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+body { font-family: var(--font-sans); background: var(--bg-light); color: var(--text-main); }

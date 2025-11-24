@@ -1,0 +1,11 @@
+@import './variables.css';
+
+.hero-section { padding: 90px 0 40px; }
+.taller-card { background: var(--bg-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; display:flex; flex-direction:column; }
+.taller-image img { height:180px; width:100%; object-fit:cover; }
+.taller-body { padding:14px; display:flex; flex-direction:column; justify-content:space-between; }
+.btn-mas-info { background: var(--accent); color:#fff; border:none; }
+
+@media (min-width: 992px) {
+  .taller-card { height:100%; }
+}

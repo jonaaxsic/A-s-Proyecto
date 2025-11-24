@@ -1,0 +1,66 @@
+@import './variables.css';
+
+/* Page background */
+body { background: #f5f7fb; }
+
+/* Hero card */
+.profile-hero { background: transparent; padding: 0; overflow: visible; position:relative; }
+
+/* Banner area (gradient, no external image) */
+.profile-banner { height: 300px; background: linear-gradient(90deg,#f3f8ff 0%, #ffffff 70%); border-radius: 16px; box-shadow: 0 10px 30px rgba(15,23,42,0.06); background-size:cover; background-position:center; position:relative; }
+
+/* White info card that overlaps the banner (matches mockup) */
+.profile-wrapper { max-width:980px; margin:28px auto; }
+.profile-card { border-radius:18px; background:transparent; position:relative; }
+.profile-info-card { background:#fff; border-radius:12px; box-shadow: 0 18px 48px rgba(15,23,42,0.08); padding:18px 20px; margin-top:-70px; display:flex; align-items:center; gap:18px; width:calc(100% - 60px); margin-left:30px; margin-right:30px }
+
+/* Avatar with subtle gradient ring like the mockup */
+.profile-avatar { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; position:relative; background:#eee; }
+.profile-avatar-wrapper { position: relative; margin-left:0; }
+.banner-upload-btn { position:absolute; right:18px; top:18px; z-index:4; }
+.banner-upload-btn .btn { box-shadow:0 8px 20px rgba(11,110,246,0.12); }
+.profile-avatar-ring { position:absolute; left:-12px; top:-12px; width:164px; height:164px; border-radius:50%; background: conic-gradient(#08a88a, #1da1f2 30%, #60a5fa 55%, #a78bfa 85%, #08a88a); filter: blur(6px); opacity:0.18; z-index:0; }
+.profile-avatar-inner { position:relative; z-index:2; border:6px solid #fff; border-radius:50%; overflow:hidden; box-shadow: 0 16px 40px rgba(15,23,42,0.12); }
+
+.profile-hero .profile-meta { margin-left: 12px; }
+.profile-hero .btn-primary { background: #0b6ef6; border-color: #0b6ef6; box-shadow: 0 8px 20px rgba(11,110,246,0.14); }
+
+.verified-badge { color: #10b981; display:inline-flex; align-items:center; gap:8px; font-weight:600 }
+
+.info-grid { display:flex; gap:24px; align-items:flex-start; padding:18px 0; border-top:1px solid #eef2f7; border-bottom:1px solid #eef2f7; }
+.info-grid .item { flex:1 }
+.info-grid .label { color:#64748b; font-size:13px }
+.info-grid .value { font-weight:600 }
+
+/* Left navigation menu in profile (matches image style) */
+.profile-side-menu { background:#fff; border-radius:12px; box-shadow:0 8px 24px rgba(15,23,42,0.06); padding:16px; }
+.profile-side-menu .list-group-item { border:none; padding:12px 8px; border-radius:8px; }
+.profile-side-menu .list-group-item:hover { background:#f1f7ff }
+
+.profile-hero .profile-meta { padding:6px 20px 6px 0; }
+
+/* name + verification */
+.profile-name { display:flex; align-items:center; gap:10px; }
+.verified-badge { color: #06b6d4; display:inline-flex; align-items:center; gap:8px; font-weight:700 }
+.verified-badge i { color:#06b6d4 }
+
+.section-title { font-size:20px; color:#0f172a; margin-top:28px; margin-bottom:14px; display:flex; align-items:center; gap:12px }
+.section-title i { color:#0b6ef6; font-size:22px }
+
+.card { border:none }
+
+@media (max-width: 991px) {
+	.profile-wrapper { padding:0 12px }
+	.profile-info-card { flex-direction:column; align-items:center; text-align:center; width:100%; margin-left:0; margin-right:0 }
+	.profile-avatar { width:96px; height:96px }
+	.profile-avatar-inner { border-width:4px }
+	.profile-hero .btn-primary { padding: 10px 14px }
+}
+
+/* Small utilities */
+.small-muted { color:#6b7280 }
+
+/* avatar camera button */
+#avatarCamBtn { display:flex; align-items:center; justify-content:center; }
+#avatarCamBtn i { font-size:16px }
+

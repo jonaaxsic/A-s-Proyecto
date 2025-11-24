@@ -1,0 +1,12 @@
+@import './variables.css';
+
+.card { border-radius: var(--radius-sm); }
+.card .card-body { padding:18px; }
+.card-title { color: var(--primary); font-weight:700; }
+
+/* Mobile: vertical cards */
+@media (max-width: 767px) {
+  .card img { height: 220px; object-fit: cover; }
+}
+
+/* Desktop: horizontal layout handled via Bootstrap grid */

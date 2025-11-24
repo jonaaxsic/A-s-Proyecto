@@ -1,0 +1,352 @@
+/* ====================================
+   CUSTOM.CSS - STGO JOVEN THEME (COMPLETO Y RESPONSIVE)
+   ==================================== */
+
+/* --- 1. Variables y Paleta de Colores --- */
+:root {
+    --primary: #007BFF;       /* Azul Principal */
+    --primary-dark: #0056b3;  /* Azul Oscuro: Hover */
+    --accent: #FF4C68;        /* Rojo Coral: Botones de acción */
+    --bg-light: #F8F9FA;      /* Fondo base de secciones */
+    --bg-dark: #1A3760;       /* Azul Marino: Header/Footer */
+    --text-main: #343A40;     /* Texto principal */
+    --text-secondary: #6C757D; /* Texto secundario, metadata */
+    --border-radius-lg: 12px;
+    --border-radius-sm: 8px;
+    --shadow-sm: 0 2px 5px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 2. Tipografía y Globales --- */
+body {
+    font-family: 'Poppins', sans-serif; 
+    color: var(--text-main);
+    background-color: var(--bg-light);
+    padding-top: 66px; 
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    color: var(--text-main);
+    margin-top: 0;
+}
+
+/* --- 3. Navbar Personalizado (Ajuste para móvil) --- */
+.navbar {
+    background-color: #ffffff;
+    box-shadow: var(--shadow-sm);
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.brand-logo {
+    height: 40px; 
+    margin-right: 8px;
+}
+
+.brand-text-main {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--primary);
+    /* Ocultamos el texto secundario en el HTML, pero este CSS asegura el color si se usa */
+}
+
+.navbar-nav .nav-link {
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 0 10px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+/* --- 4. Botones --- */
+.btn-primary-custom, .btn-secondary-custom {
+    padding: 12px 25px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    border: 2px solid;
+    margin-right: 10px;
+}
+
+.btn-primary-custom { background-color: var(--primary); color: white; border-color: var(--primary); }
+.btn-primary-custom:hover { background-color: var(--primary-dark); border-color: var(--primary-dark); color: white; }
+
+.btn-secondary-custom { background-color: transparent; color: var(--primary); border-color: var(--primary); }
+.btn-secondary-custom:hover { background-color: var(--primary); color: white; }
+
+
+/* --- 5. Hero Section --- */
+.hero-section {
+    padding: 100px 0 60px 0;
+    background: linear-gradient(135deg, #e0f0ff, #ffffff);
+}
+
+.hero-title {
+    font-size: 3rem;
+    line-height: 1.1;
+    color: var(--bg-dark); 
+}
+
+.carousel-wrapper {
+    position: relative;
+    max-width: 100%;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.carousel-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--border-radius-lg);
+}
+
+/* --- 6. Secciones Generales --- */
+.about-section, .talleres-section, .noticias-section {
+    padding: 60px 0;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: var(--primary);
+    border-bottom: 3px solid var(--accent);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* --- 7. About Section --- */
+.about-image-frame {
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+.about-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- 8. Icons Section (Categorías) --- */
+.icons-section {
+    padding: 30px 0;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+.icon-card {
+    transition: transform 0.3s;
+    text-align: center;
+    padding: 10px 0;
+}
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background-color: var(--bg-light);
+    color: var(--primary);
+    font-size: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s;
+}
+.icon-card:hover .icon-circle {
+    background-color: var(--primary);
+    color: white;
+}
+.icon-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* --- 9. Tarjetas de Talleres (.taller-card) --- */
+.taller-card {
+    background-color: white;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%; 
+    display: flex;
+    flex-direction: column;
+}
+
+.taller-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.taller-image {
+    height: 180px;
+    overflow: hidden;
+}
+
+.taller-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* CLAVE para ajuste de imágenes */
+    transition: transform 0.5s;
+}
+
+.taller-body {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.taller-title {
+    font-size: 1.15rem;
+    color: var(--primary);
+}
+
+.btn-mas-info {
+    width: 100%;
+    padding: 8px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    background-color: var(--accent);
+    color: white;
+    font-size: 0.9em;
+    border: none;
+    transition: background-color 0.3s;
+}
+.btn-mas-info:hover {
+    background-color: #c9394f;
+    color: white;
+}
+.btn-mas-info:disabled {
+    background-color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+/* --- 10. Tarjetas de Noticias (.news-card) --- */
+.news-card {
+    background-color: white;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+    transition: transform 0.3s ease-in-out;
+}
+
+.news-media img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover; /* CLAVE para ajuste de imágenes */
+    display: block;
+}
+
+.news-body {
+    padding: 15px;
+}
+
+.news-title {
+    font-size: 1.1rem;
+    color: var(--bg-dark);
+}
+
+.news-meta {
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* --- 11. Footer --- */
+.footer {
+    background-color: var(--bg-dark);
+    color: #f0f0f0;
+    padding: 40px 0 20px 0;
+}
+
+.footer-section-title {
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.footer-logo-square {
+    height: 40px;
+    width: 40px;
+    border-radius: 5px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 1.5rem;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--accent);
+}
+
+
+/* =========================================================
+   12. MEDIA QUERIES (RESPONSIVIDAD FINAL)
+   ========================================================= */
+
+/* Ajustes para móvil (Max-width 991px) */
+@media (max-width: 991px) {
+    /* Navbar ajustes */
+    .brand-logo {
+        height: 35px; /* Reducir logo en móvil */
+    }
+    .brand-text-main {
+        font-size: 1.1rem;
+    }
+    .navbar-collapse {
+        padding-bottom: 15px;
+    }
+    .navbar-nav .nav-item {
+        margin: 5px 0;
+        text-align: center;
+    }
+    .d-flex.gap-2, .d-flex.align-items-center {
+        justify-content: center !important;
+    }
+    
+    /* Hero */
+    .hero-title {
+        font-size: 2.2rem;
+        text-align: center;
+    }
+    .hero-subtitle {
+        text-align: center;
+        font-size: 1.1rem;
+    }
+    .col-lg-6:nth-child(1) {
+        text-align: center;
+    }
+    .btn-primary-custom, .btn-secondary-custom {
+        display: block;
+        width: calc(50% - 5px); /* Dos botones en línea */
+        margin-right: 5px;
+        margin-left: 5px;
+        margin-bottom: 10px;
+        float: left; /* Asegura que se vean juntos */
+    }
+
+    /* Footer */
+    .footer-brand, .col-md-4 {
+        text-align: center;
+    }
+}

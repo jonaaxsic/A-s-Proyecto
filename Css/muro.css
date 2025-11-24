@@ -1,0 +1,41 @@
+@import './variables.css';
+
+/* Base */
+body { background: #f2f6fb; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+.muro-frame { padding: 40px 16px; }
+
+/* Shell (rounded large card) */
+.muro-shell { max-width: 980px; margin: 0 auto; background: #ffffff; border-radius: 34px; padding: 28px; box-shadow: 0 30px 60px rgba(15,23,42,0.06); }
+
+/* Topbar */
+.muro-topbar .logo-small { font-weight:700; color:#0b6ef6; }
+
+/* Composer */
+.composer-card { background: transparent; }
+.composer-inner { padding: 16px 0; align-items:flex-start; }
+.composer-avatar { width:56px; height:56px; object-fit:cover; }
+.composer-body { background: transparent; }
+.composer-textarea { width:100%; border-radius:12px; border:0; background:#f6f9ff; padding:18px; font-size:15px; resize:none; box-shadow:none; }
+.composer-controls .left-actions label { color:#6b7280; cursor:pointer; }
+.composer-controls .btn-primary { background:#0b6ef6; border-color:#0b6ef6; padding:8px 14px; }
+
+/* Feed grid */
+.feed-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:18px; margin-bottom:6px; }
+@media (max-width: 991px) { .feed-grid { grid-template-columns: 1fr; } }
+
+/* Post card: pale rounded inner boxes like mockup */
+.post-card { background: transparent; }
+.post-inner { background: #f8fbff; border-radius:12px; padding:16px; box-shadow: 0 6px 18px rgba(15,23,42,0.03); min-height:120px; }
+.post-avatar-mini { width:40px; height:40px; object-fit:cover; }
+.post-user { font-weight:600; }
+.post-title { margin-top:8px; font-size:15px; font-weight:700; }
+.post-text { margin-top:8px; color:#374151; }
+.post-image { width:100%; height:160px; object-fit:cover; border-radius:10px; margin-top:10px }
+.post-actions { opacity:0.9; }
+
+/* small verified */
+.small-verified { color:#06b6d4; margin-left:6px; font-weight:600; font-size:12px }
+
+/* Utility */
+.text-muted { color:#6b7280 !important; }
+
